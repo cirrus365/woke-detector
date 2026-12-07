@@ -1,4 +1,5 @@
 site_name: "woke-detector - Detect woke language in your source code"
+site_url: https://cirrus365.github.io/woke-detector/
 
 site_author: Caitlin Elfring
 site_description: Detect woke language in your source code.
@@ -6,6 +7,10 @@ repo_url: https://github.com/cirrus365/woke-detector
 repo_name: cirrus365/woke-detector
 edit_uri: edit/main/docs/
 copyright: Copyright &copy; 2020 - 2021 Caitlin Elfring
+exclude_docs: |
+  /README.md
+  /snippets/
+  /overrides/
 
 theme:
   name: material
@@ -35,8 +40,8 @@ nav:
     - Rules: rules.md
     - Ignoring: ignore.md
   - More Info:
-      About: about.md
-      Tools: tools.md
+    - About: about.md
+    - Tools: tools.md
 
 markdown_extensions:
   - admonition
@@ -56,8 +61,8 @@ markdown_extensions:
   - pymdownx.caret
   - pymdownx.details
   - pymdownx.emoji:
-      emoji_index: !!python/name:materialx.emoji.twemoji
-      emoji_generator: !!python/name:materialx.emoji.to_svg
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.highlight
   - pymdownx.inlinehilite
   - pymdownx.keys
@@ -74,22 +79,15 @@ markdown_extensions:
   - pymdownx.tilde
 
 plugins:
+  - git-revision-date
   - macros:
       include_dir: docs/snippets
   - search
-  - git-revision-date
 
 extra_css:
   - css/extra.css
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/get-woke
+      link: https://github.com/cirrus365/woke-detector
       name: GitHub
-    - icon: fontawesome/brands/docker
-      link: https://hub.docker.com/r/getwoke/woke/
-      name: Docker
-  analytics:
-    provider: google
-    property: G-7X5Z78ZRDB
-    # property: UA-XXXXXXXX-X

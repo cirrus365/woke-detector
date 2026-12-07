@@ -1,8 +1,8 @@
-# Woke documentation site
+# woke-detector documentation site
 
-Woke uses the [material](https://squidfunk.github.io/mkdocs-material/) MkDocs theme.
+woke-detector uses the [material](https://squidfunk.github.io/mkdocs-material/) MkDocs theme.
 
-You can find the live site at <https://docs.getwoke.tech>.
+The GitHub Pages site is at <https://cirrus365.github.io/woke-detector/>.
 
 See [mkdocs.yml](../mkdocs.yml) for details.
 
@@ -17,4 +17,6 @@ You can now access the site locally via `http://localhost:8000`. Auto-reload is 
 
 ## Deploying
 
-Any changes made to the `docs` directory will be automatically deployed on merges to `main`.
+In repository Settings → Pages, set **Build and deployment → Source** to
+**GitHub Actions**. The documentation workflow builds pull requests and
+deploys the generated site on pushes to `main`.
