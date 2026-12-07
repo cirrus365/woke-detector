@@ -23,6 +23,7 @@ var defaultIgnoreFiles = []string{
 	".gitignore",
 	".ignore",
 	".wokeignore",
+	".woke-detectorignore",
 }
 
 // Given a workingDir (example: /root/proj/subDir/curDir)

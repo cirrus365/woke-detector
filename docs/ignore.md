@@ -11,16 +11,16 @@ ignore_files:
 ```
 
 !!! note "`.git`"
-    Woke will always ignore the `.git` directory so there's no need to include it in any of the ignore configurations.
+    woke-detector will always ignore the `.git` directory so there's no need to include it in any of the ignore configurations.
 
-`woke` will also automatically ignore anything listed in `.gitignore`, `.ignore`, and `.git/info/exclude`.
+`woke-detector` will also automatically ignore anything listed in `.gitignore`, `.ignore`, and `.git/info/exclude`.
 
-## `.wokeignore`
+## `.woke-detectorignore`
 
-You may also specify a `.wokeignore` file at the root of the directory to add additional ignore files.
-This also follows the [gitignore](https://git-scm.com/docs/gitignore) convention.
+You may also specify a `.woke-detectorignore` file to add additional ignore files.
+This follows the [gitignore](https://git-scm.com/docs/gitignore) convention. Legacy `.wokeignore` files are also supported.
 
-See [.wokeignore.example]({{config.repo_url}}/blob/main/.wokeignore.example) for a collection of common files and directories that may contain generated [SHA](https://en.wikipedia.org/wiki/Secure_Hash_Algorithms) and [GUID](https://en.wikipedia.org/wiki/Universally_unique_identifier)s. Dependency directories are also shown in the example as the linter will parse dependency source code and possibly find errors.
+See [.woke-detectorignore.example]({{config.repo_url}}/blob/main/.woke-detectorignore.example) for examples of files and dependency directories to ignore.
 
 ## In-line and next-line ignoring
 
@@ -28,39 +28,39 @@ There may be times where you don't want to ignore an entire file.
 You may ignore a specific line for one or more rules by creating an in-line or next-line comment.
 
 This functionality is very rudimentary, it does a simple search for the phrase. Since
-`woke` is just a text file analyzer, it has no concept of the comment syntax for every file
+`woke-detector` is just a text file analyzer, it has no concept of the comment syntax for every file
 type it might encounter.
 
 For in-line ignoring, simply add the following to the line you wish to ignore, using comment syntax that is supported for your file type.
 
 !!! danger
-    `woke` is not responsible for broken code due to in-line ignoring. Make sure you comment correctly!
+    Make sure the ignore directive is correctly commented for the source language.
 
-Next-line ignoring works in a similar way. Instead of adding to the end of line you wish to ignore, you can create the ignore comment on its own line just before it. Any alphanumeric text to the left of the phrase will cause `woke` to treat it as an in-line ignore, but any text to the right of the phrase will not be considered.
+Next-line ignoring works in a similar way. Instead of adding to the end of line you wish to ignore, you can create the ignore comment on its own line just before it. Any alphanumeric text to the left of the phrase will cause `woke-detector` to treat it as an in-line ignore, but any text to the right of the phrase will not be considered. Legacy `wokeignore:rule=` directives are also supported.
 
 !!! note
     Next-line ignore comments takes precedence over in-line ignores, so try to only use one for any given line!
 
 ```bash
-This line has RULE_NAME but will be ignored # wokeignore:rule=RULE_NAME
+This line has RULE_NAME but will be ignored # woke-detectorignore:rule=RULE_NAME
 
-# wokeignore:rule=RULENAME
+# woke-detectorignore:rule=RULENAME
 Here is another line with RULE_NAME that will be ignored
 
 # a couple of examples ignoring the following line for the allowlist rule
-allowlist # wokeignore:rule=allowlist
+allowlist # woke-detectorignore:rule=allowlist
 
-# wokeignore:rule=allowlist
+# woke-detectorignore:rule=allowlist
 allowlist
 
 # a couple of examples doing the same for multiple rules
 # rule names must be comma-separated with no spaces
-allowlist and blocklist # wokeignore:rule=allowlist,blocklist
+allowlist and blocklist # woke-detectorignore:rule=allowlist,blocklist
 
-# wokeignore:rule=allowlist,blocklist
+# woke-detectorignore:rule=allowlist,blocklist
 allowlist and blocklist
 
-# wokeignore:rule=allowlist text here won't be considered by woke even if it contains allowlist
+# woke-detectorignore:rule=allowlist text here won't be considered even if it contains allowlist
 this line with allowlist will still be ignored
 ```
 
@@ -68,26 +68,26 @@ Here's an example in go:
 
 ```go
 func main() {
-  fmt.Println("here is the allowlist") // wokeignore:rule=allowlist
+  fmt.Println("here is the allowlist") // woke-detectorignore:rule=allowlist
 
-  // wokeignore:rule=blocklist
+  // woke-detectorignore:rule=blocklist
   fmt.Println("and here is the blocklist")
 }
 ```
 
 ## Nested Ignore Files
 
-`woke` will apply ignore rules from nested ignore files to any child files/folders, similar to a nested `.gitignore` file. Nested ignore files work for any ignore file type listed above.
+`woke-detector` will apply ignore rules from nested ignore files to any child files/folders, similar to a nested `.gitignore` file. Nested ignore files work for any ignore file type listed above.
 
 ```txt
 project
 │   README.md
-│   .wokeignore (applies to whole project)
+│   .woke-detectorignore (applies to whole project)
 │
 └───folder1
 │   │   file011.txt
 │   │   file012.txt
-│   │   .wokeignore (applies to file011.txt, file012.txt, and subfolder1)
+│   │   .woke-detectorignore (applies to file011.txt, file012.txt, and subfolder1)
 │   │
 │   └───subfolder1
 │       │   file111.txt

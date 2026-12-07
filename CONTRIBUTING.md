@@ -1,10 +1,10 @@
 # Contributing
 
-`woke` is an open source, language-agnostic text linter for finding configured woke-language terms in source code.
+`woke-detector` is an open source, language-agnostic text linter for finding configured woke-language terms in source code.
 
 By participating in this project, you agree to abide by this projects [Code Of Conduct](./CODE_OF_CONDUCT.md).
 
-`woke` is essentially a **language-agnostic linter**. I've taken my favorite parts of other linters
+`woke-detector` is essentially a **language-agnostic linter**. I've taken my favorite parts of other linters
 and used that as a guiding force.
 
 ## Rules
@@ -23,7 +23,7 @@ A few rules for when contributing to this project:
 
 1. Fork, then clone the repo:
 
-        git clone git@github.com:your-username/woke.git
+        git clone git@github.com:your-username/woke-detector.git
 
 1. Setup ([Dev Container](https://code.visualstudio.com/docs/remote/containers))
    1. Add VS Code [Remote Container Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)

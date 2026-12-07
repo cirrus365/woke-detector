@@ -1,12 +1,12 @@
-- id: woke
-  name: 'woke'
+- id: woke-detector
+  name: 'woke-detector'
   entry: scripts/pre-commit.sh
   language: 'script'
-  description: "Runs `woke`"
-- id: woke-from-source
-  name: 'woke'
-  entry: woke
+  description: "Runs `woke-detector`"
+- id: woke-detector-from-source
+  name: 'woke-detector'
+  entry: woke-detector
   args: [--exit-1-on-failure]
   # The 'go' binary on your path must be at least version 1.18.
   language: 'golang'
-  description: "Runs `woke`, building it from source on demand"
+  description: "Runs `woke-detector`, building it from source on demand"

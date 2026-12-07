@@ -1,6 +1,8 @@
 # This is an example goreleaser.yaml file with some sensible defaults.
 # Make sure to check the documentation at http://goreleaser.com
 
+project_name: woke-detector
+
 before:
   hooks:
     - go mod download
@@ -8,6 +10,8 @@ before:
 builds:
   - env:
       - CGO_ENABLED=0
+    main: ./cmd/woke-detector
+    binary: woke-detector
     goos:
       - linux
       - windows
@@ -93,7 +97,7 @@ brews:
     homepage: https://getwoke.tech
     description: Detect woke language in your source code.
     test: |
-      system "#{bin}/woke --version"
+      system "#{bin}/woke-detector --version"
 
 scoop:
   bucket:

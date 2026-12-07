@@ -51,7 +51,7 @@ func (p *Checkstyle) Print(fs *result.FileResults) error {
 			Line:     r.GetStartPosition().Line,
 			Message:  r.Reason(),
 			Severity: r.GetSeverity().String(),
-			Source:   "woke",
+			Source:   "woke-detector",
 		})
 	}
 	return p.encoder.Encode(f)

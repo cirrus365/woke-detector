@@ -66,7 +66,7 @@ func (p *SonarQube) Print(fs *result.FileResults) error {
 
 	for _, res := range fs.Results {
 		issue = Issue{
-			EngineID: `woke`,
+			EngineID: `woke-detector`,
 			Type:     `CODE_SMELL`,
 			Severity: calculateSonarSeverity(res.GetSeverity()),
 			RuleID:   res.GetRuleName(),

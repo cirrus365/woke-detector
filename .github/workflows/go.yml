@@ -45,7 +45,7 @@ jobs:
         run: go test ./...
 
       - name: Build
-        run: go build -v .
+        run: go build -v ./cmd/woke-detector
 
   Build:
     name: Build

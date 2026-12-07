@@ -1,15 +1,15 @@
 # Usage
 
-{% include "woke.md" %}
+{% include "woke-detector.md" %}
 
 ## Config file
 
-Configure your custom rules config in `.woke.yaml` or `.woke.yml`. `woke` uses the following precedence order. Each item takes precedence over the item below it:
+Configure custom rules in `.woke-detector.yaml` or `.woke-detector.yml`. The current directory takes precedence over `$HOME`. Within each directory, `.woke-detector.yaml` takes precedence over `.woke-detector.yml`, then the legacy `.woke.yaml` and `.woke.yml` names:
 
 - `current working directory`
 - `$HOME`
 
-This file will be picked up automatically up your customizations without needing to supply it with the `-c` flag.
+The file is picked up automatically without needing to supply it with the `-c` flag.
 
 See [example.yaml]({{config.repo_url}}/blob/main/example.yaml) for an example of adding custom rules.
 You can also supply your own rules with `-c path/to/rules.yaml` if you want to handle different rulesets.
@@ -19,7 +19,7 @@ You can also supply your own rules with `-c path/to/rules.yaml` if you want to h
 You can also use a remote config file by providing a publicly-accessible URL.
 
 ```bash
-$ woke -c https://raw.githubusercontent.com/get-woke/woke/main/example.yaml
+$ woke-detector -c https://example.com/rules.yaml
 No findings found.
 ```
 
@@ -27,22 +27,22 @@ No findings found.
 
 ### File globs
 
-By default, `woke` will run against all text files in your current directory.
+By default, `woke-detector` will run against all text files in your current directory.
 To change this, supply a space-separated list of globs as the first argument.
 
 This can be something like `**/*.go`, or a space-separated list of filenames.
 
 ```bash
-$ woke -o simple test.txt
+$ woke-detector -o simple test.txt
 test.txt:1:0: [warning] `unconscious bias` matches a configured term, review its use
 ```
 
 ### STDIN
 
-You can also provide text to `woke` via STDIN (Standard Input)
+You can also provide text to `woke-detector` via STDIN (Standard Input)
 
 ```bash
-$ echo "unconscious bias" | woke --stdin -o simple
+$ echo "unconscious bias" | woke-detector --stdin -o simple
 /dev/stdin:1:0: [warning] `unconscious bias` matches a configured term, review its use
 ```
 
@@ -73,9 +73,9 @@ Output is sent to STDOUT (Standard Output), which may be redirected to a file to
 ### Text
 
 !!! example ""
-    `woke -o text`
+    `woke-detector -o text`
 
-`text` is the default output format for woke. Displays each result on two lines. Includes color formatting if the terminal supports it.
+`text` is the default output format for woke-detector. Displays each result on two lines. Includes color formatting if the terminal supports it.
 
 #### Structure
 
@@ -87,7 +87,7 @@ Output is sent to STDOUT (Standard Output), which may be redirected to a file to
 ### Simple
 
 !!! example ""
-    `woke -o simple`
+    `woke-detector -o simple`
 
 `simple` is a format similar to text, but without color support and with each result on a single line.
 
@@ -100,9 +100,9 @@ Output is sent to STDOUT (Standard Output), which may be redirected to a file to
 ### GitHub Actions
 
 !!! example ""
-    `woke -o github-actions`
+    `woke-detector -o github-actions`
 
-The `github-actions` output type is intended for integration with [GitHub Actions](https://github.com/features/actions). See [woke-action](https://github.com/get-woke/woke-action) for more information on integration.
+The `github-actions` output type is intended for integration with [GitHub Actions](https://github.com/features/actions).
 
 #### Structure
 
@@ -113,14 +113,14 @@ The `github-actions` output type is intended for integration with [GitHub Action
 ### JSON
 
 !!! example ""
-    `woke -o json`
+    `woke-detector -o json`
 
-Outputs the results as a series of [`json`](https://www.json.org/json-en.html) formatted structures, one per line. In order to parse as a JSON document, each line must be processed separately. This output type includes every field available in woke.
+Outputs the results as a series of [`json`](https://www.json.org/json-en.html) formatted structures, one per line. In order to parse as a JSON document, each line must be processed separately. This output type includes every field available in woke-detector.
 
 #### Structure
 
 !!! info inline end
-    Actual output from woke will be consolidated JSON. Pretty-JSON here is just for readability.
+    Actual output from woke-detector will be consolidated JSON. Pretty-JSON here is just for readability.
 
 ```json
 {
@@ -169,20 +169,20 @@ Outputs the results as a series of [`json`](https://www.json.org/json-en.html) f
 ### SonarQube
 
 !!! example ""
-    `woke -o sonarqube`
+    `woke-detector -o sonarqube`
 
-Format used to populate results into the popular [SonarQube](https://www.sonarqube.org/) code quality tool. Note: `woke` is not executed as part of SonarQube itself, so must be run and the results file output prior to execution. Typically woke would be executed with an automation server such as Jenkins, Travis CI or Github Actions prior to creating the SonarQube report. For details on the file format, see [Generic Issue Input Format](https://docs.sonarqube.org/latest/analysis/generic-issue/). The [Analysis Parameter](https://docs.sonarqube.org/latest/analysis/analysis-parameters/) `sonar.externalIssuesReportPaths` is used to point to the path to the report file generated by `woke`.
+Format used to populate results into [SonarQube](https://www.sonarqube.org/). Run `woke-detector` and save its output before executing SonarQube analysis. For details, see [Generic Issue Input Format](https://docs.sonarqube.org/latest/analysis/generic-issue/) and the `sonar.externalIssuesReportPaths` analysis parameter.
 
 #### Structure
 
 !!! info inline end
-    Actual output from woke will be consolidated JSON. Pretty-JSON here is just for readability.
+    Actual output from woke-detector will be consolidated JSON. Pretty-JSON here is just for readability.
 
 ```json
 {
   "issues": [
     {
-      "engineId": "woke",
+      "engineId": "woke-detector",
       "ruleId": "<rulename>",
       "primaryLocation": {
         "message": "<description>",
@@ -201,12 +201,12 @@ Format used to populate results into the popular [SonarQube](https://www.sonarqu
 ```
 
 !!! note
-    `<sonarqubeseverity>` is mapped from severity, such that an error in `woke` is translated to a `MAJOR`, warning to a `MINOR`, and info to `INFO`
+    `<sonarqubeseverity>` is mapped from severity, such that an error in `woke-detector` is translated to a `MAJOR`, warning to a `MINOR`, and info to `INFO`
 
 ### Checkstyle
 
 !!! example ""
-    `woke -o checkstyle`
+    `woke-detector -o checkstyle`
 
 Format used to populate results into the [Checkstyle](https://checkstyle.org/) XML format.
 
@@ -216,29 +216,29 @@ Format used to populate results into the [Checkstyle](https://checkstyle.org/) X
 <?xml version="1.0" encoding="UTF-8"?>
 <checkstyle version="5.0">
   <file name="filepath">
-    <error column="startcol" line="lineno" message="description" severity="severity" source="woke"></error>
+    <error column="startcol" line="lineno" message="description" severity="severity" source="woke-detector"></error>
   </file>
 </checkstyle>
 ```
 
 ## Exit Code
 
-By default, `woke` will exit with a successful exit code when there are any rule failures.
-The idea is, if you run `woke` on PRs, you may not want to block a merge, but you do
+By default, `woke-detector` will exit with a successful exit code when there are any rule failures.
+The idea is, if you run `woke-detector` on PRs, you may not want to block a merge, but you do
 want to inform the author that they can make better word choices.
 
-If you're using `woke` on PRs, you can choose to enforce these rules with a non-zero
-exit code by running `woke --exit-1-on-failure`.
+If you're using `woke-detector` on PRs, you can choose to enforce these rules with a non-zero
+exit code by running `woke-detector --exit-1-on-failure`.
 
 ## Parallelism
 
 !!! error "Advanced Configuration"
-    It's unlikely that you will need to adjust parallelism. But in case you do, if you are running `woke`
+    It's unlikely that you will need to adjust parallelism. But in case you do, if you are running `woke-detector`
     with limited resources, and/or against a very large directory, you may want to restrict the number of
-    threads that `woke` uses.
+    threads that `woke-detector` uses.
 
-By default, `woke` will parse files in parallel and will consume as many resources as it can, unbounded.
-This means `woke` will be fast, but might run out of memory, depending on how large the files/lines are.
+By default, `woke-detector` will parse files in parallel and will consume as many resources as it can, unbounded.
+This means `woke-detector` will be fast, but might run out of memory, depending on how large the files/lines are.
 
 We can limit these allocations by bounding the number of files read in parallel. To accomplish this,
 set the environment variable `WORKER_POOL_COUNT` to an integer value of the fixed number of goroutines

@@ -21,9 +21,12 @@ import (
 // run profiling with
 // go test -v -cpuprofile cpu.prof -memprofile mem.prof -bench=. ./cmd
 // memory:
-//    go tool pprof mem.prof
+//
+//	go tool pprof mem.prof
+//
 // cpu:
-//    go tool pprof cpu.prof
+//
+//	go tool pprof cpu.prof
 func BenchmarkRootRunE(b *testing.B) {
 	zerolog.SetGlobalLevel(zerolog.NoLevel)
 	output.Stdout = io.Discard
@@ -65,6 +68,46 @@ func TestInitConfig(t *testing.T) {
 			assert.Equal(t, tt.cfgFile, viper.ConfigFileUsed())
 		})
 	}
+}
+
+func TestFindDefaultConfig(t *testing.T) {
+	local, home := t.TempDir(), t.TempDir()
+	write := func(dir, name string) string {
+		path := filepath.Join(dir, name)
+		assert.NoError(t, os.WriteFile(path, []byte("rules: []\n"), 0600))
+		return path
+	}
+	dirs := []string{local, home}
+	assert.Empty(t, findDefaultConfig(dirs))
+	homeNew := write(home, ".woke-detector.yaml")
+	assert.Equal(t, homeNew, findDefaultConfig(dirs))
+	localLegacy := write(local, ".woke.yml")
+	assert.Equal(t, localLegacy, findDefaultConfig(dirs))
+	localNew := write(local, ".woke-detector.yml")
+	assert.Equal(t, localNew, findDefaultConfig(dirs))
+}
+
+func TestInitConfigDefaultNames(t *testing.T) {
+	originalDir, err := os.Getwd()
+	assert.NoError(t, err)
+	dir := t.TempDir()
+	overrideHomeDir(t)
+	assert.NoError(t, os.Chdir(dir))
+	t.Cleanup(func() {
+		assert.NoError(t, os.Chdir(originalDir))
+		homedir.Reset()
+		cfgFile = ""
+		initConfig()
+	})
+
+	assert.NoError(t, os.WriteFile(".woke.yaml", []byte("rules: []\n"), 0600))
+	cfgFile = ""
+	initConfig()
+	assert.Equal(t, ".woke.yaml", viper.ConfigFileUsed())
+
+	assert.NoError(t, os.WriteFile(".woke-detector.yaml", []byte("rules: []\n"), 0600))
+	initConfig()
+	assert.Equal(t, ".woke-detector.yaml", viper.ConfigFileUsed())
 }
 
 func TestParseArgs(t *testing.T) {
@@ -153,7 +196,7 @@ func TestRunE(t *testing.T) {
 
 func TestRunEDefaultWokeRules(t *testing.T) {
 	filename := filepath.Join(t.TempDir(), "source.go")
-	err := os.WriteFile(filename, []byte("enableDiversityEquityInclusion\nwhitelist and blacklist\nallowlist // wokeignore:rule=allowlist\n"), 0600)
+	err := os.WriteFile(filename, []byte("enableDiversityEquityInclusion\nwhitelist and blacklist\nallowlist // woke-detectorignore:rule=allowlist\n"), 0600)
 	assert.NoError(t, err)
 
 	originalOutput, originalOutputName, originalNoIgnore := output.Stdout, outputName, noIgnore

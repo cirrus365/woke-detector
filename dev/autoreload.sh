@@ -23,7 +23,7 @@ tests() {
 
 run() {
   echo "Running..."
-  go run main.go -c example.yaml --debug
+  go run ./cmd/woke-detector -c example.yaml --debug
 }
 
 # Exit on ctrl-c (without this, ctrl-c would go to inotifywait, causing it to

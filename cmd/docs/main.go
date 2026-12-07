@@ -11,7 +11,7 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		log.Fatalln("Output directory required! run `go run main.go <output_directory>` to output to `<output_directory>/woke.md`")
+		log.Fatalln("Output directory required! run `go run main.go <output_directory>` to output to `<output_directory>/woke-detector.md`")
 	}
 
 	rootCmd := cmd.GetRootCmd()

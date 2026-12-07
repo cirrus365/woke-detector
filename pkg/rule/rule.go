@@ -8,7 +8,7 @@ import (
 	"github.com/get-woke/woke/pkg/util"
 )
 
-var ignoreRuleRegex = regexp.MustCompile(`wokeignore:rule=(\S+)`)
+var ignoreRuleRegex = regexp.MustCompile(`(?:woke-detectorignore|wokeignore):rule=(\S+)`)
 
 const wordBoundary = `\b`
 
@@ -151,9 +151,9 @@ func (r *Rule) ReasonWithNote(finding string) string {
 }
 
 // CanIgnoreLine returns a boolean value if the line contains the ignore directive.
-// For example, if a line has anywhere, wokeignore:rule=whitelist
+// For example, if a line has anywhere, woke-detectorignore:rule=allowlist
 // (should be commented out via whatever the language comment syntax is)
-// it will not report that line in finding with the Rule with the name `whitelist` wokeignore:rule=whitelist
+// it will not report that line in findings for the rule named `allowlist`.
 func (r *Rule) CanIgnoreLine(line string) bool {
 	matches := ignoreRuleRegex.FindAllStringSubmatch(line, -1)
 	if matches == nil {
@@ -175,10 +175,10 @@ func (r *Rule) CanIgnoreLine(line string) bool {
 	return false
 }
 
-// IsDirectiveOnlyLine returns a boolean value if the line contains only the wokeignore directive.
-// For example, if a line is only a single-line comment containing wokeignore:rule=xyz with no other
+// IsDirectiveOnlyLine returns a boolean value if the line contains only an ignore directive.
+// For example, if a line is only a single-line comment containing woke-detectorignore:rule=xyz with no other
 // alphanumeric characters to the left of the directive, it will return true that it is a directive-only line.
-// Any text to the right of the wokeignore directive will not be considered by woke for findings.
+// Any text to the right of the directive will not be considered for findings.
 func IsDirectiveOnlyLine(line string) bool {
 	indices := ignoreRuleRegex.FindStringIndex(line)
 	if indices == nil {

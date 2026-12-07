@@ -26,6 +26,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"path/filepath"
 	"runtime"
 	"strings"
 	"time"
@@ -64,10 +65,10 @@ var (
 
 // rootCmd represents the base command when called without any subcommands
 var rootCmd = &cobra.Command{
-	Use:   "woke [globs ...]",
+	Use:   "woke-detector [globs ...]",
 	Short: "Find configured woke-language terms in your source code",
 	Long: `
-woke is a text linter that flags configured phrases associated with woke
+woke-detector is a text linter that flags configured phrases associated with woke
 language for review. Rules can be customized to suit your needs.
 
 Provide a list file globs for files you'd like to check.`,
@@ -86,7 +87,7 @@ func rootRunE(cmd *cobra.Command, args []string) error {
 	defer func() {
 		log.Debug().
 			TimeDiff("durationMS", time.Now(), start).
-			Msg("woke completed")
+			Msg("woke-detector completed")
 	}()
 
 	cfg, err := config.NewConfig(viper.ConfigFileUsed(), disableDefaultRules)
@@ -147,11 +148,11 @@ func init() {
 	cobra.OnInitialize(initConfig)
 	rootCmd.Version = getVersion("short")
 
-	rootCmd.PersistentFlags().StringVarP(&cfgFile, "config", "c", "", "Config file (default is .woke.yaml in current directory, or $HOME)")
+	rootCmd.PersistentFlags().StringVarP(&cfgFile, "config", "c", "", "Config file (default is .woke-detector.yaml in current directory, or $HOME)")
 	rootCmd.PersistentFlags().BoolVar(&exitOneOnFailure, "exit-1-on-failure", false, "Exit with exit code 1 on failures")
 	rootCmd.PersistentFlags().BoolVar(&stdin, "stdin", false, "Read from stdin")
 	rootCmd.PersistentFlags().BoolVar(&debug, "debug", false, "Enable debug logging")
-	rootCmd.PersistentFlags().BoolVar(&noIgnore, "no-ignore", false, "Ignored files in .gitignore, .ignore, .wokeignore, .git/info/exclude, and inline ignores are processed")
+	rootCmd.PersistentFlags().BoolVar(&noIgnore, "no-ignore", false, "Process files and lines normally excluded by ignore rules")
 	rootCmd.PersistentFlags().StringVarP(&outputName, "output", "o", printer.OutFormatText, fmt.Sprintf("Output type [%s]", printer.OutFormatsString))
 	rootCmd.PersistentFlags().BoolVar(&disableDefaultRules, "disable-default-rules", false, "Disable the default ruleset")
 }
@@ -184,7 +185,7 @@ func getVersion(t string) string {
 	case "short":
 		return Version
 	default:
-		return fmt.Sprintf("woke version %s built from %s on %s", Version, Commit, Date)
+		return fmt.Sprintf("woke-detector version %s built from %s on %s", Version, Commit, Date)
 	}
 }
 
@@ -194,21 +195,37 @@ func initConfig() {
 	// support viper unmarshaling.
 	viper.SetConfigType("yaml")
 
-	if cfgFile != "" {
-		// Use config file from the flag.
-		viper.SetConfigFile(cfgFile)
-	} else {
-		// Search config in working directory, then home directory with name ".woke.[yml|yaml]"
-		viper.SetConfigName(".woke")
-		viper.AddConfigPath(".")
-
-		// Find home directory.
+	filename := cfgFile
+	if filename == "" {
+		dirs := []string{"."}
 		if home, err := homedir.Dir(); err == nil {
-			viper.AddConfigPath(home)
+			dirs = append(dirs, home)
 		}
+		filename = findDefaultConfig(dirs)
 	}
+	if filename == "" {
+		// SetConfigFile("") is a no-op in Viper; resetting the name clears
+		// any previously selected config file.
+		viper.SetConfigName(".woke-detector")
+		return
+	}
+	viper.SetConfigFile(filename)
 
 	if err := viper.ReadInConfig(); err == nil {
 		log.Debug().Msgf("Using config file: %s", viper.ConfigFileUsed())
 	}
+}
+
+// Prefer the current directory to home, and the new name to the legacy name
+// within each directory.
+func findDefaultConfig(dirs []string) string {
+	for _, dir := range dirs {
+		for _, name := range []string{".woke-detector.yaml", ".woke-detector.yml", ".woke.yaml", ".woke.yml"} {
+			filename := filepath.Join(dir, name)
+			if info, err := os.Stat(filename); err == nil && !info.IsDir() {
+				return filename
+			}
+		}
+	}
+	return ""
 }

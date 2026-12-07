@@ -9,8 +9,8 @@ See [mkdocs.yml](../mkdocs.yml) for details.
 ## Running locally
 
 ```bash
-docker build -t woke-mkdocs -f docs/Dockerfile .
-docker run --rm -v `pwd`:/workdir -w /workdir -p 8000:8000 woke-mkdocs
+docker build -t woke-detector-mkdocs -f docs/Dockerfile .
+docker run --rm -v `pwd`:/workdir -w /workdir -p 8000:8000 woke-detector-mkdocs
 ```
 
 You can now access the site locally via `http://localhost:8000`. Auto-reload is enabled

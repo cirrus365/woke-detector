@@ -1,9 +1,9 @@
-name: 'woke'
+name: 'woke-detector'
 on:
   - pull_request
 jobs:
   woke-pr:
-    name: run checked-out version of woke
+    name: run checked-out version of woke-detector
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
@@ -19,17 +19,4 @@ jobs:
           key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
           restore-keys: |
             ${{ runner.os }}-go-
-      - run: go run main.go testdata --no-ignore -o github-actions
-
-  woke:
-    name: 'woke'
-    runs-on: ubuntu-latest
-    steps:
-      - name: 'Checkout'
-        uses: actions/checkout@v3
-
-      - name: 'woke'
-        uses: get-woke/woke-action@v0
-        with:
-          # Cause the check to fail on any broke rules
-          fail-on-error: true
+      - run: go run ./cmd/woke-detector testdata --no-ignore -o github-actions

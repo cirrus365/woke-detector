@@ -14,10 +14,10 @@ Thank you for creating the issue!
 
 Please include the following information:
 
-<details><summary>Version of woke</summary>
+<details><summary>Version of woke-detector</summary>
 
 ```console
-$ woke --version
+$ woke-detector --version
 # paste output here
 ```
 
@@ -26,7 +26,7 @@ $ woke --version
 <details><summary>Config file</summary>
 
 ```console
-$ cat .woke.yml
+$ cat .woke-detector.yml
 # paste output here
 ```
 
@@ -44,7 +44,7 @@ $ go version && go env
 <details><summary>Verbose output of running</summary>
 
 ```console
-$ woke --debug
+$ woke-detector --debug
 # paste output here
 ```
 
