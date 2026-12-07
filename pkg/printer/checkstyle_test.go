@@ -41,7 +41,7 @@ func TestFormatResultForCheckstyle(t *testing.T) {
 	expected := `<?xml version="1.0" encoding="UTF-8"?>
 <checkstyle version="5.0">
   <file name="my/file">
-    <error column="3" line="5" message="` + "`" + `whitelist` + "`" + ` may be insensitive, use ` + "`" + `allowlist` + "`" + ` instead" severity="warning" source="woke"></error>
+    <error column="3" line="5" message="` + "`" + `whitelist` + "`" + ` matches a configured term, use ` + "`" + `allowlist` + "`" + ` instead" severity="warning" source="woke"></error>
   </file>
 </checkstyle>`
 	assert.Equal(t, expected, buf.String())

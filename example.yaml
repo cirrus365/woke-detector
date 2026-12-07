@@ -3,21 +3,18 @@ ignore_files:
   - pkg/rule/default.go
 
 rules:
-  - name: whitelist
+  - name: equity-training
     terms:
-      - whitelist
-      - white-list
-    alternatives:
-      - allowlist
+      - equity training
+      - equity_training
+      - equitytraining
     # severity: warn # disabled to show that error is the default
 
-  - name: blacklist
+  - name: diversity-equity-inclusion
     terms:
-      - blacklist
-      - black-list
-    alternatives:
-      - denylist
-      - blocklist
+      - diversity, equity, and inclusion
+      - diversity_equity_inclusion
+      - diversityequityinclusion
     severity: warning
 
 # optional if you want to have a custom success message

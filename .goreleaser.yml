@@ -91,7 +91,7 @@ brews:
       token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
     folder: Formula
     homepage: https://getwoke.tech
-    description: Detect non-inclusive language in your source code.
+    description: Detect woke language in your source code.
     test: |
       system "#{bin}/woke --version"
 
@@ -105,7 +105,7 @@ scoop:
   commit_msg_template: "Scoop update for {{ .ProjectName }} version {{ .Tag }}"
 
   homepage: https://getwoke.tech
-  description: Detect non-inclusive language in your source code.
+  description: Detect woke language in your source code.
   license: MIT
 
   # Persist data between application updates

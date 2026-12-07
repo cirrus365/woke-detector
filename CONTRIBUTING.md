@@ -1,6 +1,6 @@
 # Contributing
 
-`woke` is an Open Source project that started when I realized there weren't any OSS tools to catch insensitive and non-inclusive language within source code.
+`woke` is an open source, language-agnostic text linter for finding configured woke-language terms in source code.
 
 By participating in this project, you agree to abide by this projects [Code Of Conduct](./CODE_OF_CONDUCT.md).
 
@@ -11,8 +11,8 @@ and used that as a guiding force.
 
 A few rules for when contributing to this project:
 
-* The goal of this project is to identify places within text files where better, inclusive language can be used. Please don't make contributions that don't push this goal forward.
-* This project is not the forum to determine _what_ is inclusive language and _what_ is insensitive language. Contributions should be limited to providing consumers of `woke` the ability to make their own decisions regarding conscious language.
+* The goal of this project is to identify configured woke-language terms for review.
+* Keep rules configurable and consider false positives when proposing new default terms.
 * You will participate in discussions that embody the spirit of this project and work towards building a healthy, supportive, and productive culture, and an environment where everyone feels welcome and included.
 * If you're adding linter-based features, try to link to other well-known linters as a reference for why you want the feature added and what benefit it provides.
 * Programming language-specific changes should be avoided at all costs. Please keep this project programming language-agnostic.

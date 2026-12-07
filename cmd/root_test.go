@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"io"
 	"os"
+	"path/filepath"
 	"regexp"
 	"testing"
 
@@ -148,6 +149,24 @@ func TestRunE(t *testing.T) {
 		err := rootRunE(new(cobra.Command), []string{"../testdata"})
 		assert.Error(t, err)
 	})
+}
+
+func TestRunEDefaultWokeRules(t *testing.T) {
+	filename := filepath.Join(t.TempDir(), "source.go")
+	err := os.WriteFile(filename, []byte("enableDiversityEquityInclusion\nwhitelist and blacklist\nallowlist // wokeignore:rule=allowlist\n"), 0600)
+	assert.NoError(t, err)
+
+	originalOutput, originalOutputName, originalNoIgnore := output.Stdout, outputName, noIgnore
+	t.Cleanup(func() {
+		output.Stdout, outputName, noIgnore = originalOutput, originalOutputName, originalNoIgnore
+	})
+	buf := new(bytes.Buffer)
+	output.Stdout, outputName, noIgnore = buf, "simple", false
+
+	assert.NoError(t, rootRunE(new(cobra.Command), []string{filename}))
+	assert.Contains(t, buf.String(), "`DiversityEquityInclusion` matches a configured term, review its use")
+	assert.NotContains(t, buf.String(), "whitelist")
+	assert.NotContains(t, buf.String(), "allowlist")
 }
 
 // helper functions

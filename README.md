@@ -3,9 +3,8 @@
     <img alt="woke logo" src="https://raw.githubusercontent.com/get-woke/woke/main/assets/default-monochrome.svg" height="80" />
   </a>
   <h3 align="center">
-    Detect non-inclusive language in your source code.
+    Detect woke language in your source code.
   </h3>
-  <p align="center"><em>I stay woke - Erykah Badu</em></p>
 </p>
 
 ---
@@ -26,37 +25,30 @@
 
 ---
 
-Creating an inclusive work environment is imperative to a healthy, supportive, and
-productive culture, and an environment where everyone feels welcome and included.
+`woke` is a text-file linter that flags selected terms associated with woke
+language for review. The default rules include phrases such as “diversity,
+equity, and inclusion”, “systemic racism”, and “unconscious bias”, as well as
+terms such as `allowlist` and `blocklist`.
 
-`woke` is a text file analysis tool that finds places within your source code that contain
-non-inclusive language and suggests replacing them with more inclusive alternatives.
-
-Companies like [GitHub](https://github.com/github/renaming), [Twitter](https://twitter.com/TwitterEng/status/1278733303508418560), and [Apple](https://developer.apple.com/news/?id=1o9zxsxl) are actively supporting a move to inclusive language.
-
-![woke.gif](https://raw.githubusercontent.com/get-woke/get-woke.github.io/main/img/woke.gif)
-
-## Why is this named `woke`?
-
-> When [I](https://github.com/caitlinelfring) started writing `woke` in August 2020, my goal was to build a
-> tool that would shed light on non-inclusive language in source code and that would enable a long-term commitment to using inclusive language.
->
-> `woke` is a reference to an awareness of social and political issues, especially racial prejudice and discrimination,
-> and has a historic use within the African-American community.
-> This tool aims to push this kind of awareness even further into the software development community.
->
-> I named this project `woke` because I saw it as a tool to awaken our code to non-inclusive language.
->
-> You can read more about the origins and history of the word on [Wikipedia](https://en.wikipedia.org/wiki/Woke).
+Matching is case-insensitive and literal, including the listed space, hyphen,
+underscore and concatenated variants. It searches text and file paths rather
+than understanding context, so a finding is a prompt to review the usage, not
+a determination of intent. The short acronym `DEI` is matched only as a whole
+ASCII word. See [the default rules](pkg/rule/default.yaml) for the complete list.
+Rules can be overridden, disabled, or supplemented in `.woke.yaml`.
 
 ## Install `woke`
 
-- [On my machine](https://docs.getwoke.tech/installation)
-- [On CI/CD systems](https://docs.getwoke.tech/installation/#ci)
+Build this version locally with Go 1.18 or later:
+
+```sh
+go build -o woke .
+./woke path/to/source
+```
 
 ## Documentation
 
-Documentation is hosted at <https://docs.getwoke.tech>.
+See [usage](docs/usage.md), [rules](docs/rules.md), and [ignoring findings](docs/ignore.md).
 
 ## Contributing
 

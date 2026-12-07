@@ -3,17 +3,16 @@
 ## Schema
 
 The syntax for rules is very basic. You just need a name, a list of terms to match that violate the rule,
-and a list of alternative suggestions.
+and optional alternative suggestions.
 
 ```yaml
 rules:
-  - name: whitelist
+  - name: equity-training
     terms:
-      - whitelist
-      - white-list
-    alternatives:
-      - allowlist
-    note: An optional description why these terms are not inclusive. It can be optionally included in the output message.
+      - equity training
+      - equity_training
+      - equitytraining
+    note: An optional description included in the output when enabled.
     # options:
     #   word_boundary: false
     #   word_boundary_start: false
@@ -57,7 +56,7 @@ You can configure options for each rule. Add an `options` key to your rule defin
 
 :octicons-milestone-24: Default: `not set`
 
-* If `true`, the rule note will be included in the output message explaining why this finding is not inclusive
+* If `true`, the rule note will be included in the output message
 * If `false`, the rule note will not be included in the output message
 * If `not set`, `include_note` in your `woke` config file (ie `.woke.yml`) regulates if the note should be included in the output message (default: `false`).
 
@@ -72,11 +71,11 @@ You can configure options for each rule. Add an `options` key to your rule defin
 
 You can disable default rules by providing a rule in your `woke` config file (ie `.woke.yml`), with no terms or alternatives.
 
-This will disable the default `whitelist` rule:
+This will disable the default `allowlist` rule:
 
 ```yaml
 rules:
-  - name: whitelist
+  - name: allowlist
 ```
 
 ### Disable all Default Rules

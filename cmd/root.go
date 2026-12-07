@@ -65,11 +65,10 @@ var (
 // rootCmd represents the base command when called without any subcommands
 var rootCmd = &cobra.Command{
 	Use:   "woke [globs ...]",
-	Short: "Check for usage of non-inclusive language in your code and provide alternatives",
+	Short: "Find configured woke-language terms in your source code",
 	Long: `
-woke is a linter that will check your source code for usage of non-inclusive
-language and provide suggestions for alternatives. Rules can be customized
-to suit your needs.
+woke is a text linter that flags configured phrases associated with woke
+language for review. Rules can be customized to suit your needs.
 
 Provide a list file globs for files you'd like to check.`,
 	RunE: rootRunE,

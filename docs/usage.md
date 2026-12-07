@@ -33,19 +33,8 @@ To change this, supply a space-separated list of globs as the first argument.
 This can be something like `**/*.go`, or a space-separated list of filenames.
 
 ```bash
-$ woke test.txt
-test.txt:2:2-11: `Blacklist` may be insensitive, use `denylist`, `blocklist` instead (warning)
-* Blacklist
-  ^
-test.txt:3:2-12: `White-list` may be insensitive, use `allowlist` instead (warning)
-* White-list
-  ^
-test.txt:4:2-11: `whitelist` may be insensitive, use `allowlist` instead (warning)
-* whitelist
-  ^
-test.txt:5:2-11: `blacklist` may be insensitive, use `denylist`, `blocklist` instead (warning)
-* blacklist
-  ^
+$ woke -o simple test.txt
+test.txt:1:0: [warning] `unconscious bias` matches a configured term, review its use
 ```
 
 ### STDIN
@@ -53,10 +42,8 @@ test.txt:5:2-11: `blacklist` may be insensitive, use `denylist`, `blocklist` ins
 You can also provide text to `woke` via STDIN (Standard Input)
 
 ```bash
-$ echo "This has whitelist from stdin" | woke --stdin
-/dev/stdin:1:9-18: `whitelist` may be insensitive, use `allowlist` instead (warning)
-This has whitelist from stdin
-         ^
+$ echo "unconscious bias" | woke --stdin -o simple
+/dev/stdin:1:0: [warning] `unconscious bias` matches a configured term, review its use
 ```
 
 This option may not be used at the same time as [File Globs](#file-globs)

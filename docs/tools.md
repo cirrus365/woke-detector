@@ -8,8 +8,7 @@
 ## Pre-commit hook
 
 `woke` supports being run from a [pre-commit](https://pre-commit.com/) hook,
-allowing you to avoid accidentally committing uses of non-inclusive
-language.
+allowing you to check for configured terms before committing.
 You have two alternative mechanisms for doing so.
 If you have arranged to install `woke` on your command search path (as well
 as anyone working on your repository), then add this configuration to your

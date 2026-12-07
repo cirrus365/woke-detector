@@ -51,21 +51,21 @@ func TestRule_FindMatchIndexes(t *testing.T) {
 
 func TestRule_Reason(t *testing.T) {
 	r := testRule()
-	assert.Equal(t, "`rule-1` may be insensitive, use `alt-rule1`, `alt-rule-1` instead", r.Reason("rule-1"))
-	assert.Equal(t, "`rule1` may be insensitive, use `alt-rule1`, `alt-rule-1` instead", r.Reason(""))
+	assert.Equal(t, "`rule-1` matches a configured term, use `alt-rule1`, `alt-rule-1` instead", r.Reason("rule-1"))
+	assert.Equal(t, "`rule1` matches a configured term, use `alt-rule1`, `alt-rule-1` instead", r.Reason(""))
 
 	r.Alternatives = []string(nil)
-	assert.Equal(t, "`rule-1` may be insensitive, try not to use it", r.Reason("rule-1"))
+	assert.Equal(t, "`rule-1` matches a configured term, review its use", r.Reason("rule-1"))
 }
 
 func TestRule_ReasonWithNote(t *testing.T) {
 	r := testRule()
 
-	assert.Equal(t, "`rule-1` may be insensitive, use `alt-rule1`, `alt-rule-1` instead", r.ReasonWithNote("rule-1"))
+	assert.Equal(t, "`rule-1` matches a configured term, use `alt-rule1`, `alt-rule-1` instead", r.ReasonWithNote("rule-1"))
 
 	r.Note = "rule note here"
 	r.SetIncludeNote(true)
-	assert.Equal(t, "`rule-1` may be insensitive, use `alt-rule1`, `alt-rule-1` instead (rule note here)", r.ReasonWithNote("rule-1"))
+	assert.Equal(t, "`rule-1` matches a configured term, use `alt-rule1`, `alt-rule-1` instead (rule note here)", r.ReasonWithNote("rule-1"))
 }
 
 func TestRule_CanIgnoreLine(t *testing.T) {

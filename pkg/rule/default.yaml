@@ -1,98 +1,80 @@
-
-# Most of these are based on https://twitter.com/TwitterEng/status/1278733303508418560
-- name: whitelist
+# These are literal, case-insensitive terms to review, not a determination of intent.
+- name: diversity-equity-inclusion
   terms:
-    - whitelist
-    - white-list
-    - whitelisted
-    - white-listed
-  alternatives:
+    - diversity, equity, and inclusion
+    - diversity, equity and inclusion
+    - diversity equity and inclusion
+    - diversity_equity_inclusion
+    - diversity-equity-inclusion
+    - diversityequityinclusion
+  severity: warning
+
+- name: dei-acronym
+  terms:
+    - DEI
+  severity: warning
+  options:
+    word_boundary: true
+
+- name: systemic-racism
+  terms:
+    - systemic racism
+    - systemic-racism
+    - systemic_racism
+    - systemicracism
+  severity: warning
+
+- name: white-privilege
+  terms:
+    - white privilege
+    - white-privilege
+    - white_privilege
+    - whiteprivilege
+  severity: warning
+
+- name: unconscious-bias
+  terms:
+    - unconscious bias
+    - unconscious-bias
+    - unconscious_bias
+    - unconsciousbias
+  severity: warning
+
+- name: microaggression
+  terms:
+    - microaggression
+    - micro-aggression
+    - micro_aggression
+  severity: warning
+
+- name: anti-racism
+  terms:
+    - anti-racism
+    - anti racism
+    - anti_racism
+    - antiracism
+  severity: warning
+
+- name: inclusive-language
+  terms:
+    - inclusive language
+    - inclusive-language
+    - inclusive_language
+    - inclusivelanguage
+  severity: warning
+
+- name: allowlist
+  terms:
     - allowlist
-    - inclusion list
+    - allow-list
+    - allow_list
+    - allow list
   severity: warning
-  note: "The underlying assumption of the whitelist/blacklist metaphor is that white = good and black = bad. Because colors in and of themselves have no predetermined meaning, any meaning we assign to them is cultural: for example, the color red in many Southeast Asian countries is lucky, and is often associated with events like marriages, whereas the color white carries the same connotations in many European countries. In the case of whitelist/blacklist, the terms originate in the publishing industry – one dominated by the USA and England, two countries which participated in slavery and which grapple with their racist legacies to this day."
 
-- name: blacklist
+- name: blocklist
   terms:
-    - blacklist
-    - black-list
-    - blacklisted
-    - black-listed
-  alternatives:
-    - denylist
     - blocklist
-    - exclusion list
+    - block-list
+    - block_list
+    - block list
   severity: warning
-  note: "The underlying assumption of the whitelist/blacklist metaphor is that white = good and black = bad. Because colors in and of themselves have no predetermined meaning, any meaning we assign to them is cultural: for example, the color red in many Southeast Asian countries is lucky, and is often associated with events like marriages, whereas the color white carries the same connotations in many European countries. In the case of whitelist/blacklist, the terms originate in the publishing industry – one dominated by the USA and England, two countries which participated in slavery and which grapple with their racist legacies to this day."
-
-- name: master-slave
-  terms:
-    - master-slave
-    - master/slave
-  alternatives:
-    - leader/follower
-    - primary/replica
-    - primary/standby
-
-- name: slave
-  terms:
-    - slave
-  alternatives:
-    - follower
-    - replica
-    - standby
-
-- name: grandfathered
-  terms:
-    - grandfathered
-  alternatives:
-    - legacy status
-
-- name: man-hours
-  terms:
-    - man hours
-    - man-hours
-  alternatives:
-    - person hours
-    - engineer hours
-
-- name: sanity
-  terms:
-    - sanity
-  alternatives:
-    - confidence
-    - quick check
-    - coherence check
-
-- name: dummy
-  terms:
-    - dummy
-  alternatives:
-    - placeholder
-    - sample
-
-- name: guys
-  terms:
-    - guys
-  alternatives:
-    - folks
-    - people
-    - you all
-    - y'all
-    - yinz
-
-- name: whitebox
-  terms:
-    - white-box
-    - whitebox
-    - white box
-  alternatives:
-    - open-box
-
-- name: blackbox
-  terms:
-    - black-box
-    - blackbox
-    - black box
-  alternatives:
-    - closed-box

@@ -47,31 +47,31 @@ This line has RULE_NAME but will be ignored # wokeignore:rule=RULE_NAME
 # wokeignore:rule=RULENAME
 Here is another line with RULE_NAME that will be ignored
 
-# a couple of examples ignoring the following line for the whitelist rule
-whitelist # wokeignore:rule=whitelist
+# a couple of examples ignoring the following line for the allowlist rule
+allowlist # wokeignore:rule=allowlist
 
-# wokeignore:rule=whitelist
-whitelist
+# wokeignore:rule=allowlist
+allowlist
 
 # a couple of examples doing the same for multiple rules
 # rule names must be comma-separated with no spaces
-whitelist and blacklist # wokeignore:rule=whitelist,blacklist
+allowlist and blocklist # wokeignore:rule=allowlist,blocklist
 
-# wokeignore:rule=whitelist,blacklist
-whitelist and blacklist
+# wokeignore:rule=allowlist,blocklist
+allowlist and blocklist
 
-# wokeignore:rule=whitelist text here won't be considered by woke even if it contains whitelist
-this line with whitelist will still be ignored
+# wokeignore:rule=allowlist text here won't be considered by woke even if it contains allowlist
+this line with allowlist will still be ignored
 ```
 
 Here's an example in go:
 
 ```go
 func main() {
-  fmt.Println("here is the whitelist") // wokeignore:rule=whitelist
+  fmt.Println("here is the allowlist") // wokeignore:rule=allowlist
 
-  // wokeignore:rule=blacklist
-  fmt.Println("and here is the blacklist")
+  // wokeignore:rule=blocklist
+  fmt.Println("and here is the blocklist")
 }
 ```
 

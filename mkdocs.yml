@@ -1,7 +1,7 @@
-site_name: "Woke - Detect non-inclusive language in your source code"
+site_name: "Woke - Detect woke language in your source code"
 
 site_author: Caitlin Elfring
-site_description: Detect non-inclusive language in your source code.
+site_description: Detect woke language in your source code.
 repo_url: https://github.com/get-woke/woke
 repo_name: get-woke/woke
 edit_uri: edit/main/docs/

@@ -119,7 +119,7 @@ func (r *Rule) Reason(finding string) string {
 	}
 
 	reason := new(strings.Builder)
-	reason.WriteString(util.MarkdownCodify(finding) + " may be insensitive, ")
+	reason.WriteString(util.MarkdownCodify(finding) + " matches a configured term, ")
 
 	if len(r.Alternatives) > 0 {
 		alt := make([]string, len(r.Alternatives))
@@ -128,7 +128,7 @@ func (r *Rule) Reason(finding string) string {
 		}
 		reason.WriteString(fmt.Sprintf("use %s instead", strings.Join(alt, ", ")))
 	} else {
-		reason.WriteString("try not to use it")
+		reason.WriteString("review its use")
 	}
 
 	return reason.String()
